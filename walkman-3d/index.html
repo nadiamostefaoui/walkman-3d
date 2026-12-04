@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walkman 3D — Édition Spéciale</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <header class="hud-top">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>WALKMAN // 01</span>
+    </div>
+    <p class="hint">Glisse pour tourner • Clique sur la cassette pour l'insérer ou la retirer</p>
+  </header>
+
+  <!-- Message personnel qui apparaît à certains moments -->
+  <aside id="secret-note" class="secret-note hidden" aria-live="polite">
+    <span class="secret-tag">Note cachée</span>
+    <p id="secret-text"></p>
+  </aside>
+
+  <!-- Panneau de contrôle minimaliste -->
+  <section class="deck-panel">
+    <div class="track-info">
+      <div id="track-title">Choisis un morceau</div>
+      <div id="track-artist">Cassette prête</div>
+    </div>
+
+    <div class="controls-row">
+      <button id="btn-prev" title="Précédent">⏮</button>
+      <button id="btn-play" class="primary" title="Lecture / Pause">▶</button>
+      <button id="btn-stop" title="Stop">⏹</button>
+      <button id="btn-next" title="Suivant">⏭</button>
+      <button id="btn-eject" title="Insérer / Retirer la cassette">⏏</button>
+
+      <label class="vol-box" title="Volume">
+        <span>Vol</span>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.7" />
+      </label>
+    </div>
+
+    <ul id="playlist" class="playlist"></ul>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
